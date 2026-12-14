@@ -12,9 +12,9 @@ readonly BUNDLE_IDENTIFIER="$2"
 readonly DEPLOYMENT_TARGET="$3"
 readonly DEVELOPMENT_TEAM="${4:-}"
 
-# =============================================================================
+# ======================================================================================================================
 # Configuration
-# =============================================================================
+# ======================================================================================================================
 
 # Constants
 readonly SWIFT_VERSION="6.4"
@@ -34,9 +34,9 @@ readonly VERSION_XCCONFIG_PATH="${CONFIG_DIR_NAME}/Version.xcconfig"
 readonly -a REQUIRED_COMMANDS=("xcodebuild" "xcrun" "jq")
 readonly -a REQUIRED_XCODE_TOOLS=("xcodeproj" "xcprojformatter")
 
-# =============================================================================
+# ======================================================================================================================
 # New Project Script
-# =============================================================================
+# ======================================================================================================================
 
 for command in "${REQUIRED_COMMANDS[@]}"; do
   if ! command -v "${command}" &>/dev/null; then
@@ -107,7 +107,7 @@ function fill_placeholder() {
   fi
 }
 
-# Files on disk ---------------------------------------------------------------
+# Files on disk --------------------------------------------------------------------------------------------------------
 
 mkdir -p "${SOURCES_DIR_NAME}" "${CONFIG_DIR_NAME}"
 
@@ -162,7 +162,7 @@ if [[ ! -e "${app_source_path}" ]]; then
 	EOF
 fi
 
-# Xcode project ---------------------------------------------------------------
+# Xcode project --------------------------------------------------------------------------------------------------------
 
 xcodeproj init "${XCODE_PROJECT_NAME}"
 
@@ -186,7 +186,7 @@ xcodeproj setting set PRODUCT_BUNDLE_IDENTIFIER "${BUNDLE_IDENTIFIER}" --target 
 
 xcrun xcprojformatter --update "${XCODE_PROJECT_NAME}"
 
-# Scaffold placeholders -------------------------------------------------------
+# Scaffold placeholders ------------------------------------------------------------------------------------------------
 
 print "\nFilling in scaffold placeholders..."
 
@@ -218,7 +218,7 @@ fill_placeholder ".vscode/settings.json" \
   '^([[:space:]]*)"bundleIdentifier": "com\.example\.AppName",[[:space:]]*// TODO:.*$' \
   "\"bundleIdentifier\": \"${BUNDLE_IDENTIFIER}\","
 
-# Verification ----------------------------------------------------------------
+# Verification ---------------------------------------------------------------------------------------------------------
 
 print "\nVerifying resolved build settings..."
 
