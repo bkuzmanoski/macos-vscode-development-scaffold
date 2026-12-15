@@ -19,7 +19,7 @@ This repository contains my VSCode scaffold for developing macOS applications. I
 - [op](https://developer.1password.com/docs/cli/) (used in `/Scripts/release.sh`)
 - [jq](https://github.com/jqlang/jq) (used in `/Scripts/release.sh`)
 - [create-dmg](https://github.com/create-dmg/create-dmg) (used in `/Scripts/release.sh`)
-- [sentry-cli](https://github.com/getsentry/sentry-cli) (used in `/Scripts/release.sh`)
+- [sentry](https://cli.sentry.dev/) (used in `/Scripts/release.sh`)
 - [gh](https://cli.github.com/) (used in `/Scripts/release.sh`)
 
 ## Required VSCode Extensions

@@ -58,7 +58,7 @@ readonly DMG_APP_DROP_LINK_POS_X=473                           # TODO: Update
 readonly DMG_APP_DROP_LINK_POS_Y=274                           # TODO: Update
 
 # Dependencies
-readonly -a REQUIRED_COMMANDS=("${BUMP_VERSION_SCRIPT_PATH}" "xcodebuild" "jq" "xcrun" "create-dmg" "sentry-cli" "gh")
+readonly -a REQUIRED_COMMANDS=("${BUMP_VERSION_SCRIPT_PATH}" "xcodebuild" "jq" "xcrun" "create-dmg" "sentry" "gh")
 readonly -a REQUIRED_XCODE_TOOLS=("notarytool" "stapler")
 readonly -a REQUIRED_PATHS=("${XCODE_PROJECT_PATH}" "${VERSION_XCCONFIG_PATH}" "${DMG_BACKGROUND_PATH}")
 readonly -a REQUIRED_SECRETS=("${OP_APPLE_ID_REF}" "${OP_NOTARYTOOL_PASSWORD_REF}" "${OP_SENTRY_AUTH_TOKEN_REF}")
@@ -514,9 +514,8 @@ run_command "Zipping notarized app bundle" ditto -c -k --sequesterRsrc --keepPar
 
 log_stage "Uploading debug symbols to Sentry"
 
-run_command "Uploading dSYMs" sentry-cli debug-files upload \
+SENTRY_AUTH_TOKEN="${sentry_auth_token}" SENTRY_FORCE_ENV_TOKEN=1 run_command "Uploading dSYMs" sentry debug-files upload \
   --include-sources \
-  --auth-token "${sentry_auth_token}" \
   --org "${SENTRY_ORG}" \
   --project "${SENTRY_PROJECT}" \
   "${archive_path}/dSYMs"
